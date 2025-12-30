@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Pixel Clock Box Widget</title>
+
+<!-- 픽셀 폰트 -->
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    font-family: 'Press Start 2P', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .widget {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .date-box, .time-box {
+    padding: 12px 20px;
+    background-color: #000000; /* 검은 박스 */
+    color: #ffffff; /* 흰 글씨 */
+    font-size: 24px;
+    border: 2px solid #000000; /* 픽셀 박스 느낌 */
+  }
+
+  .time-box {
+    font-size: 32px;
+  }
+</style>
+</head>
+<body>
+  <div class="widget">
+    <div class="date-box" id="date"></div>
+    <div class="time-box" id="time"></div>
+  </div>
+
+<script>
+  function updateTime() {
+    const now = new Date();
+
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const dd = String(now.getDate()).padStart(2, "0");
+
+    const hh = String(now.getHours()).padStart(2, "0");
+    const min = String(now.getMinutes()).padStart(2, "0");
+    const ss = String(now.getSeconds()).padStart(2, "0");
+
+    document.getElementById("date").textContent = `${yyyy}.${mm}.${dd}`;
+    document.getElementById("time").textContent = `${hh}:${min}:${ss}`;
+  }
+
+  updateTime();
+  setInterval(updateTime, 1000);
+</script>
+</body>
+</html>
